@@ -15,6 +15,7 @@ import woowacourse.payment.PaymentStatus;
 
 /**
  * 실제 Toss 샌드박스 API 를 호출하는 통합 테스트. 외부 호출이라 RUN_REAL_API=true 일 때만 실행된다.
+ * run configuration에서 variable에 RUN_REAL_API=true 추가하기
  */
 @SpringBootTest
 @EnabledIfEnvironmentVariable(named = "RUN_REAL_API", matches = "true")
@@ -24,9 +25,9 @@ class TossPaymentRealApiTest {
   private static final String SECRET_KEY = "test_gsk_docs_OaPz8L5KdmQXkzRz3y47BMw6";
 
   // 성공 케이스용: 샌드박스에서 결제 인증 후 successUrl 로 받은 값을 직접 넣으세요.
-  private static final String PAYMENT_KEY = "";
-  private static final String ORDER_ID = "";
-  private static final long AMOUNT = 0L;
+  private static final String PAYMENT_KEY = "tgen_20260..";
+  private static final String ORDER_ID = "MC43ODA4MzU..";
+  private static final long AMOUNT = 50000L;
 
   @Autowired
   private TossPaymentGateway tossPaymentGateway;
@@ -52,7 +53,7 @@ class TossPaymentRealApiTest {
   }
 
   @Test
-  @Disabled("PAYMENT_KEY / ORDER_ID / AMOUNT 상수에 샌드박스 결제로 얻은 값을 직접 넣고 이 @Disabled 를 지우면 실행됩니다.")
+//  @Disabled("PAYMENT_KEY / ORDER_ID / AMOUNT 상수에 샌드박스 결제로 얻은 값을 직접 넣고 이 @Disabled 를 지우면 실행됩니다.")
   void 샌드박스에서_인증한_결제건을_승인하면_DONE_결과를_반환한다() {
     // 같은 paymentKey 는 한 번만 승인된다(두 번째부터 ALREADY_PROCESSED_PAYMENT).
     var result = tossPaymentGateway.confirm(
